@@ -21,7 +21,7 @@ if (bad) process.exit(1); console.log("PASS: packs");
 // v4: all 12 pets present, front facing never flips, tall packs fit integer scales.
 const { fitScale } = require("../shared/pack");
 const ids = fs.readdirSync(dir).filter(d => fs.existsSync(path.join(dir, d, "manifest.json")));
-for (const p of ["olmlet","baby-mole","baby-chinchompa","heron","rocky","phoenix","lil-zik","beef","youngllef","abyssal-orphan","butch","lilviathan"]) if (!ids.includes(p)) { console.error("FAIL missing pack", p); process.exit(1); }
+for (const p of ["olmlet","baby-mole","baby-chinchompa","heron","rocky","phoenix","lil-zik","beef","youngllef","abyssal-orphan","butch","lilviathan","vorki","snakeling","kraken"]) if (!ids.includes(p)) { console.error("FAIL missing pack", p); process.exit(1); }
 const ld = id => JSON.parse(fs.readFileSync(path.join(dir, id, "manifest.json")));
 if (needsFlip(ld("butch")) || needsFlip(ld("lil-zik")) || needsFlip({ facing: "front" })) { console.error("FAIL front must not flip"); process.exit(1); }
 if (resolveSheet(ld("youngllef")).variant !== "corrupted" || resolveSheet(ld("youngllef"), "crystal").variant !== "crystal") { console.error("FAIL youngllef variants"); process.exit(1); }
@@ -78,3 +78,11 @@ console.log(`PASS: activities (${actBlocks} blocks, prop colour counts match, fa
   chk(validatePack({ ...z, variants: [{ ...z.variants[1], facing: "up" }] }).length > 0, "bad variant facing rejected");
   chk(validatePack({ ...z, variants: [{ ...z.variants[1], animations: { ...z.variants[1].animations, walk: { ...z.variants[1].animations.walk, frames: 3 } } }] }).length > 0, "variant layout mismatch rejected");
   console.log(`PASS: v6 packs (${ids.length} manifests, lil-zik sot frame/facing/activities override, colour swaps unchanged)`); }
+// Batch 1 (v8): Vorki, Snakeling and Kraken. Kraken faces front (never flipped); walk is in-place in the art.
+{ const chk = (c, msg) => { if (!c) { console.error("FAIL", msg); process.exit(1); } };
+  for (const p of ["vorki","snakeling","kraken"]) chk(ids.includes(p) && !validatePack(ld(p)).length, "batch1 pack " + p);
+  chk(ld("vorki").name === "Vorki" && ld("snakeling").name === "Pet snakeling" && ld("kraken").name === "Pet kraken", "batch1 names");
+  chk(ld("kraken").facing === "front" && !needsFlip(ld("kraken")), "kraken faces front and does not flip");
+  chk(needsFlip(ld("vorki")) && needsFlip(ld("snakeling")), "vorki and snakeling face left");
+  console.log(`PASS: batch1 packs (vorki, snakeling, kraken; kraken front-facing)`); }
+

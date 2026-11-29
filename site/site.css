@@ -73,7 +73,7 @@ iframe.live { border:0; background:transparent; display:block; max-width:100%; }
 .combat-cap { font-size: 13px; line-height: 1.45; color: var(--muted); margin: 4px 0 0; overflow-wrap: break-word; min-height: 2.9em; } /* two lines reserved: no jump mid-move */
 /* Grid items must not grow to fit their content (e.g. a long move caption) on narrow phones. */
 .pets > .pet { min-width: 0; }
-/* Combat section (switcher 1A): all 22 pets as picture buttons next to the Combat card; tap one to switch the card. */
+/* Combat section (switcher 1A): all 25 pets as picture buttons next to the Combat card; tap one to switch the card. */
 .combat-try { display: flex; gap: 28px; align-items: flex-start; justify-content: center; }
 .combat-try > .pet { flex: 0 0 340px; width: 340px; min-width: 0; }
 .pet-grid { display: grid; grid-template-columns: repeat(6, 88px); gap: 10px 8px; align-content: start; }
