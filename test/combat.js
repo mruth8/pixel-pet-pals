@@ -1,6 +1,6 @@
 // Combat animations: every pack and colour has a complete, valid combat set (12 frames at the right size, 3 thumbs),
 // resolution is per variant, a pet without frames gets no row, playback timing, and the page wiring
-// (Combat row is data-driven; the hero picture stays the plain pet; switcher 1A: a grid of 22 pet buttons, and
+// (Combat row is data-driven; the hero picture stays the plain pet; switcher 1A: a grid of 25 pet buttons, and
 // tapping one, in headless Chrome, switches the Combat card to that pet with no sideways scroll at 320/340/390/1280).
 const assert = require("assert"), fs = require("fs"), path = require("path");
 const { validatePack, validateCombat, resolveCombat, combatNextFrame } = require("../shared/pack");
@@ -31,7 +31,7 @@ for (const id of ids) {
     sets.push({ tag, files, thumbs });
   }
 }
-assert.strictEqual(sets.length, 22, "17 pets plus colour/form versions = 22 combat sets");
+assert.strictEqual(sets.length, 25, "20 pets plus colour/form versions = 25 combat sets");
 // Every set has its own frames and its own 3 thumbnails: no path and no image content is shared between sets.
 const seen = new Map(), bytes = new Map(), crypto = require("crypto");
 for (const s of sets) for (const f of s.files.concat(s.thumbs)) {
@@ -39,7 +39,7 @@ for (const s of sets) for (const f of s.files.concat(s.thumbs)) {
   const h = crypto.createHash("sha256").update(fs.readFileSync(path.join(dir, k))).digest("hex");
   assert.ok(!bytes.has(h), `${k} is identical to ${bytes.get(h)}`); bytes.set(h, k);
 }
-assert.strictEqual(bytes.size, 22 * 15, "264 frames + 66 thumbnails, all distinct");
+assert.strictEqual(bytes.size, 25 * 15, "300 frames + 75 thumbnails, all distinct");
 
 // A pet without frames still gets no row: the dev placeholder pack, a fixture, and empty blocks.
 const blob = ld("placeholder-blob");
@@ -66,13 +66,13 @@ assert.ok(validatePack({ ...chin, combat: { moves: "nope" } }).length, "validate
 const mv5 = { fps: 5, frameFiles: [1, 2, 3, 4] };
 assert.deepStrictEqual([[0, 199], [0, 200], [0, 5000], [2, 250], [3, 199], [3, 200]].map(([f, ms]) => combatNextFrame(mv5, f, ms)), [0, 1, 1, 3, 3, -1]);
 
-// Page: cards opt in by pack id; hero pictures are the plain idle previews; switcher 1A lists all 22 sets as buttons.
+// Page: cards opt in by pack id; hero pictures are the plain idle previews; switcher 1A lists all 25 sets as buttons.
 const html = fs.readFileSync(path.join(R, "site", "index.html"), "utf8");
 for (const [, src] of html.matchAll(/class="hero-gif" src="([^"]+)"/g)) assert.ok(/\/previews\/idle\.gif$/.test(src) && !/combat/.test(src), "hero stays plain: " + src);
 assert.ok(!/<select|data-combat-picker/.test(html), "the provisional dropdown is gone");
 const tiles = [...html.matchAll(/<button type="button" class="pet-tile( on)?" data-combat-pet="([^"]+)" aria-pressed="(true|false)"(?: aria-label="([^"]+)")?><img src="([^"]+)" width="64" height="64" alt=""><span>([^<]+)<\/span><\/button>/g)]
   .map(([, on, tag, pressed, aria, img, text]) => ({ on: !!on, tag, pressed: pressed === "true", name: aria || text, text, img }));
-assert.strictEqual((html.match(/data-combat-pet=/g) || []).length, 22, "22 pet buttons");
+assert.strictEqual((html.match(/data-combat-pet=/g) || []).length, 25, "25 pet buttons");
 assert.deepStrictEqual(tiles.map(t => t.tag).sort(), sets.map(s => s.tag).sort(), "the grid has one button per pet and colour");
 for (const t of tiles) {
   const s = sets.find(x => x.tag === t.tag), [id] = t.tag.split("/");
@@ -83,14 +83,14 @@ for (const t of tiles) {
   assert.ok(!bytes.has(th), `${t.tag} tile is identical to ${bytes.get(th)}`); bytes.set(th, t.tag + " tile");
   assert.ok(t.name.includes(t.text) && t.name.trim(), t.tag + " button is labelled with the pet name");
 }
-assert.strictEqual(new Set(tiles.map(t => t.name)).size, 22, "every button has a distinct name");
+assert.strictEqual(new Set(tiles.map(t => t.name)).size, 25, "every button has a distinct name");
 const def = tiles.filter(t => t.on || t.pressed);
 assert.ok(def.length === 1 && def[0].on && def[0].pressed && def[0].tag === "baron", "Baron is selected by default, as in the 1A mockup");
 assert.ok(/<article class="card pet" data-pack="baron" data-combat-try>/.test(html), "the Combat card starts on Baron");
 assert.ok(/<script src="shared\/pack\.js[^"]*"><\/script>\s*<script src="combat\.js[^"]*"><\/script>/.test(html), "pack.js loads before combat.js");
 const js = fs.readFileSync(path.join(R, "site", "combat.js"), "utf8");
 assert.ok(/hero\.src = base \+ "idle\.gif"/.test(js) && (js.match(/hero\.src\s*=/g) || []).length === 1, "the switcher only ever sets the plain idle preview on the hero");
-console.log(`PASS: combat (${sets.length} sets across ${ids.length} pets, ${bytes.size} files checked (264 frames + 66 own thumbnails + 22 switcher tiles, none shared); placeholder/fixture without frames -> no row; 22 switcher buttons)`);
+console.log(`PASS: combat (${sets.length} sets across ${ids.length} pets, ${bytes.size} files checked (300 frames + 75 own thumbnails + 25 switcher tiles, none shared); placeholder/fixture without frames -> no row; 25 switcher buttons)`);
 
 // Headless Chrome: tapping (and Enter on) each button switches the card; no sideways scroll at 320/340/390/1280.
 const http = require("http"), H = require("./harness"), SITE = path.join(R, "site"), PREFIX = "/matthew/osrs/pixel-pet-pals/";
@@ -126,7 +126,7 @@ const sl = ms => new Promise(r => setTimeout(r, ms)), errs = [];
     await ev(`document.fonts.ready.then(()=>new Promise(r=>{const w=()=>[...document.images].every(i=>i.complete)?r():setTimeout(w,50);w()}))`);
     let s = await waitFor("baron");
     assert.deepStrictEqual([s.tag, s.pressed, s.on], ["baron", ["baron"], ["baron"]], vw + "px: starts on Baron, selected");
-    assert.strictEqual(await ev(`[...document.querySelectorAll("[data-combat-pet] img")].filter(i=>!i.naturalWidth).length`), 0, vw + "px: all 22 pictures load");
+    assert.strictEqual(await ev(`[...document.querySelectorAll("[data-combat-pet] img")].filter(i=>!i.naturalWidth).length`), 0, vw + "px: all 25 pictures load");
     assert.ok(s.over <= 0, `${vw}px: no sideways scroll (${s.over}px)`);
     const order = vw === 1280 ? tiles.map(t => t.tag) : ["olmlet", "baby-chinchompa/red", "youngllef/crystal", "baron"];
     for (const tag of order) {
@@ -181,5 +181,5 @@ const sl = ms => new Promise(r => setTimeout(r, ms)), errs = [];
   assert.ok(seq[0] === 4 && seq[1] < 4 && seq[2] === 4, "the preview scale follows the card on resize: " + seq.join(" -> "));
   console.log(`PASS: combat preview fit (${fits} previews mid-move at ${WIDTHS.join("/")}px all inside their cards; scrollWidth = viewport; rescales on resize)`);
   assert.deepStrictEqual(errs, [], "no console exceptions or 404s");
-  H.cleanup(); console.log(`PASS: combat switcher (${checked} switches by tap/Enter at 1280/390/340/320, all 22 at 1280; no sideways scroll)`); process.exit(0);
+  H.cleanup(); console.log(`PASS: combat switcher (${checked} switches by tap/Enter at 1280/390/340/320, all 25 at 1280; no sideways scroll)`); process.exit(0);
 })().catch(e => { console.error("FAIL", e.message || e); H.cleanup(); process.exit(1); });

@@ -3307,5 +3307,554 @@ window.PPP_PACKS = {
    },
    "fallback": "activityMap"
   }
+ },
+ "vorki": {
+  "schema": "pixel-pet-pals/pack@1",
+  "id": "vorki",
+  "name": "Vorki",
+  "pack": "A-osrs-style",
+  "version": "0.5.0",
+  "license": "LICENSE.md",
+  "sheet": {
+   "file": "sheet.png",
+   "frameWidth": 32,
+   "frameHeight": 32,
+   "columns": 8,
+   "rows": 5,
+   "layout": "row-per-animation"
+  },
+  "anchor": {
+   "x": 16,
+   "y": 30
+  },
+  "offset": {
+   "x": 0,
+   "y": 0
+  },
+  "facing": "left",
+  "scale": {
+   "recommended": 4,
+   "filter": "nearest"
+  },
+  "paletteColors": 16,
+  "animations": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true,
+    "frameFiles": [
+     "frames/idle_00.png",
+     "frames/idle_01.png",
+     "frames/idle_02.png",
+     "frames/idle_03.png"
+    ]
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true,
+    "frameFiles": [
+     "frames/walk_00.png",
+     "frames/walk_01.png",
+     "frames/walk_02.png",
+     "frames/walk_03.png",
+     "frames/walk_04.png",
+     "frames/walk_05.png"
+    ]
+   },
+   "sleep": {
+    "row": 2,
+    "frames": 4,
+    "fps": 3,
+    "loop": true,
+    "frameFiles": [
+     "frames/sleep_00.png",
+     "frames/sleep_01.png",
+     "frames/sleep_02.png",
+     "frames/sleep_03.png"
+    ]
+   },
+   "happy": {
+    "row": 3,
+    "frames": 4,
+    "fps": 8,
+    "loop": true,
+    "frameFiles": [
+     "frames/happy_00.png",
+     "frames/happy_01.png",
+     "frames/happy_02.png",
+     "frames/happy_03.png"
+    ]
+   },
+   "celebrate": {
+    "row": 4,
+    "frames": 8,
+    "fps": 10,
+    "loop": true,
+    "frameFiles": [
+     "frames/celebrate_00.png",
+     "frames/celebrate_01.png",
+     "frames/celebrate_02.png",
+     "frames/celebrate_03.png",
+     "frames/celebrate_04.png",
+     "frames/celebrate_05.png",
+     "frames/celebrate_06.png",
+     "frames/celebrate_07.png"
+    ]
+   }
+  },
+  "activityMap": {
+   "skilling": "happy",
+   "combat": "walk",
+   "bossing": "walk",
+   "banking": "idle",
+   "traveling": "walk",
+   "minigame": "happy",
+   "idle": "sleep"
+  },
+  "eventMap": {
+   "level_up": "celebrate",
+   "pet_drop": "celebrate",
+   "loot": "happy",
+   "quest": "celebrate",
+   "death": "sleep",
+   "login": "happy",
+   "logout": "sleep",
+   "idle": "sleep"
+  },
+  "default": "idle",
+  "combat": {
+   "frameWidth": 64,
+   "frameHeight": 34,
+   "thumbWidth": 32,
+   "thumbHeight": 32,
+   "moves": [
+    {
+     "id": "mage",
+     "label": "mage",
+     "title": "Ancient Staff + Ice Barrage",
+     "thumb": "combat/thumb-mage.png",
+     "fps": 5,
+     "frameFiles": [
+      "combat/mage_00.png",
+      "combat/mage_01.png",
+      "combat/mage_02.png",
+      "combat/mage_03.png"
+     ],
+     "captions": [
+      "Wind-up",
+      "Cast",
+      "Ice Barrage",
+      "Shatter"
+     ]
+    },
+    {
+     "id": "ranged",
+     "label": "ranged",
+     "title": "Dragon Crossbow + bolt",
+     "thumb": "combat/thumb-ranged.png",
+     "fps": 5,
+     "frameFiles": [
+      "combat/ranged_00.png",
+      "combat/ranged_01.png",
+      "combat/ranged_02.png",
+      "combat/ranged_03.png"
+     ],
+     "captions": [
+      "Aim",
+      "Fire",
+      "Flight",
+      "Hit"
+     ]
+    },
+    {
+     "id": "melee-spec",
+     "label": "melee spec",
+     "title": "Dragon Dagger (p++) special attack",
+     "thumb": "combat/thumb-melee.png",
+     "fps": 5,
+     "frameFiles": [
+      "combat/spec_00.png",
+      "combat/spec_01.png",
+      "combat/spec_02.png",
+      "combat/spec_03.png"
+     ],
+     "captions": [
+      "Spec glow",
+      "Slash 1",
+      "Slash 2",
+      "Recover"
+     ]
+    }
+   ]
+  }
+ },
+ "snakeling": {
+  "schema": "pixel-pet-pals/pack@1",
+  "id": "snakeling",
+  "name": "Pet snakeling",
+  "pack": "A-osrs-style",
+  "version": "0.5.0",
+  "license": "LICENSE.md",
+  "sheet": {
+   "file": "sheet.png",
+   "frameWidth": 32,
+   "frameHeight": 32,
+   "columns": 8,
+   "rows": 5,
+   "layout": "row-per-animation"
+  },
+  "anchor": {
+   "x": 16,
+   "y": 30
+  },
+  "offset": {
+   "x": 0,
+   "y": 0
+  },
+  "facing": "left",
+  "scale": {
+   "recommended": 4,
+   "filter": "nearest"
+  },
+  "paletteColors": 16,
+  "animations": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true,
+    "frameFiles": [
+     "frames/idle_00.png",
+     "frames/idle_01.png",
+     "frames/idle_02.png",
+     "frames/idle_03.png"
+    ]
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true,
+    "frameFiles": [
+     "frames/walk_00.png",
+     "frames/walk_01.png",
+     "frames/walk_02.png",
+     "frames/walk_03.png",
+     "frames/walk_04.png",
+     "frames/walk_05.png"
+    ]
+   },
+   "sleep": {
+    "row": 2,
+    "frames": 4,
+    "fps": 3,
+    "loop": true,
+    "frameFiles": [
+     "frames/sleep_00.png",
+     "frames/sleep_01.png",
+     "frames/sleep_02.png",
+     "frames/sleep_03.png"
+    ]
+   },
+   "happy": {
+    "row": 3,
+    "frames": 4,
+    "fps": 8,
+    "loop": true,
+    "frameFiles": [
+     "frames/happy_00.png",
+     "frames/happy_01.png",
+     "frames/happy_02.png",
+     "frames/happy_03.png"
+    ]
+   },
+   "celebrate": {
+    "row": 4,
+    "frames": 8,
+    "fps": 10,
+    "loop": true,
+    "frameFiles": [
+     "frames/celebrate_00.png",
+     "frames/celebrate_01.png",
+     "frames/celebrate_02.png",
+     "frames/celebrate_03.png",
+     "frames/celebrate_04.png",
+     "frames/celebrate_05.png",
+     "frames/celebrate_06.png",
+     "frames/celebrate_07.png"
+    ]
+   }
+  },
+  "activityMap": {
+   "skilling": "happy",
+   "combat": "walk",
+   "bossing": "walk",
+   "banking": "idle",
+   "traveling": "walk",
+   "minigame": "happy",
+   "idle": "sleep"
+  },
+  "eventMap": {
+   "level_up": "celebrate",
+   "pet_drop": "celebrate",
+   "loot": "happy",
+   "quest": "celebrate",
+   "death": "sleep",
+   "login": "happy",
+   "logout": "sleep",
+   "idle": "sleep"
+  },
+  "default": "idle",
+  "combat": {
+   "frameWidth": 64,
+   "frameHeight": 34,
+   "thumbWidth": 32,
+   "thumbHeight": 32,
+   "moves": [
+    {
+     "id": "mage",
+     "label": "mage",
+     "title": "Ancient Staff + Ice Barrage",
+     "thumb": "combat/thumb-mage.png",
+     "fps": 5,
+     "frameFiles": [
+      "combat/mage_00.png",
+      "combat/mage_01.png",
+      "combat/mage_02.png",
+      "combat/mage_03.png"
+     ],
+     "captions": [
+      "Wind-up",
+      "Cast",
+      "Ice Barrage",
+      "Shatter"
+     ]
+    },
+    {
+     "id": "ranged",
+     "label": "ranged",
+     "title": "Rune Crossbow + bolt",
+     "thumb": "combat/thumb-ranged.png",
+     "fps": 5,
+     "frameFiles": [
+      "combat/ranged_00.png",
+      "combat/ranged_01.png",
+      "combat/ranged_02.png",
+      "combat/ranged_03.png"
+     ],
+     "captions": [
+      "Aim",
+      "Fire",
+      "Flight",
+      "Hit"
+     ]
+    },
+    {
+     "id": "melee-spec",
+     "label": "melee spec",
+     "title": "Dragon Dagger (p++) special attack",
+     "thumb": "combat/thumb-melee.png",
+     "fps": 5,
+     "frameFiles": [
+      "combat/spec_00.png",
+      "combat/spec_01.png",
+      "combat/spec_02.png",
+      "combat/spec_03.png"
+     ],
+     "captions": [
+      "Spec glow",
+      "Slash 1",
+      "Slash 2",
+      "Recover"
+     ]
+    }
+   ]
+  }
+ },
+ "kraken": {
+  "schema": "pixel-pet-pals/pack@1",
+  "id": "kraken",
+  "name": "Pet kraken",
+  "pack": "A-osrs-style",
+  "version": "0.5.0",
+  "license": "LICENSE.md",
+  "sheet": {
+   "file": "sheet.png",
+   "frameWidth": 32,
+   "frameHeight": 32,
+   "columns": 8,
+   "rows": 5,
+   "layout": "row-per-animation"
+  },
+  "anchor": {
+   "x": 16,
+   "y": 30
+  },
+  "offset": {
+   "x": 0,
+   "y": 0
+  },
+  "facing": "front",
+  "scale": {
+   "recommended": 4,
+   "filter": "nearest"
+  },
+  "paletteColors": 16,
+  "animations": {
+   "idle": {
+    "row": 0,
+    "frames": 4,
+    "fps": 4,
+    "loop": true,
+    "frameFiles": [
+     "frames/idle_00.png",
+     "frames/idle_01.png",
+     "frames/idle_02.png",
+     "frames/idle_03.png"
+    ]
+   },
+   "walk": {
+    "row": 1,
+    "frames": 6,
+    "fps": 8,
+    "loop": true,
+    "frameFiles": [
+     "frames/walk_00.png",
+     "frames/walk_01.png",
+     "frames/walk_02.png",
+     "frames/walk_03.png",
+     "frames/walk_04.png",
+     "frames/walk_05.png"
+    ]
+   },
+   "sleep": {
+    "row": 2,
+    "frames": 4,
+    "fps": 3,
+    "loop": true,
+    "frameFiles": [
+     "frames/sleep_00.png",
+     "frames/sleep_01.png",
+     "frames/sleep_02.png",
+     "frames/sleep_03.png"
+    ]
+   },
+   "happy": {
+    "row": 3,
+    "frames": 4,
+    "fps": 8,
+    "loop": true,
+    "frameFiles": [
+     "frames/happy_00.png",
+     "frames/happy_01.png",
+     "frames/happy_02.png",
+     "frames/happy_03.png"
+    ]
+   },
+   "celebrate": {
+    "row": 4,
+    "frames": 8,
+    "fps": 10,
+    "loop": true,
+    "frameFiles": [
+     "frames/celebrate_00.png",
+     "frames/celebrate_01.png",
+     "frames/celebrate_02.png",
+     "frames/celebrate_03.png",
+     "frames/celebrate_04.png",
+     "frames/celebrate_05.png",
+     "frames/celebrate_06.png",
+     "frames/celebrate_07.png"
+    ]
+   }
+  },
+  "activityMap": {
+   "skilling": "happy",
+   "combat": "walk",
+   "bossing": "walk",
+   "banking": "idle",
+   "traveling": "walk",
+   "minigame": "happy",
+   "idle": "sleep"
+  },
+  "eventMap": {
+   "level_up": "celebrate",
+   "pet_drop": "celebrate",
+   "loot": "happy",
+   "quest": "celebrate",
+   "death": "sleep",
+   "login": "happy",
+   "logout": "sleep",
+   "idle": "sleep"
+  },
+  "default": "idle",
+  "combat": {
+   "frameWidth": 64,
+   "frameHeight": 34,
+   "thumbWidth": 32,
+   "thumbHeight": 32,
+   "moves": [
+    {
+     "id": "mage",
+     "label": "mage",
+     "title": "Ancient Staff + Ice Barrage",
+     "thumb": "combat/thumb-mage.png",
+     "fps": 5,
+     "frameFiles": [
+      "combat/mage_00.png",
+      "combat/mage_01.png",
+      "combat/mage_02.png",
+      "combat/mage_03.png"
+     ],
+     "captions": [
+      "Wind-up",
+      "Cast",
+      "Ice Barrage",
+      "Shatter"
+     ]
+    },
+    {
+     "id": "ranged",
+     "label": "ranged",
+     "title": "Rune Crossbow + bolt",
+     "thumb": "combat/thumb-ranged.png",
+     "fps": 5,
+     "frameFiles": [
+      "combat/ranged_00.png",
+      "combat/ranged_01.png",
+      "combat/ranged_02.png",
+      "combat/ranged_03.png"
+     ],
+     "captions": [
+      "Aim",
+      "Fire",
+      "Flight",
+      "Hit"
+     ]
+    },
+    {
+     "id": "melee-spec",
+     "label": "melee spec",
+     "title": "Dragon Dagger (p++) special attack",
+     "thumb": "combat/thumb-melee.png",
+     "fps": 5,
+     "frameFiles": [
+      "combat/spec_00.png",
+      "combat/spec_01.png",
+      "combat/spec_02.png",
+      "combat/spec_03.png"
+     ],
+     "captions": [
+      "Spec glow",
+      "Slash 1",
+      "Slash 2",
+      "Recover"
+     ]
+    }
+   ]
+  }
  }
 };

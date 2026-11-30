@@ -2,7 +2,7 @@
 // Data-driven: a card opts in with data-pack (+ data-variant); the row appears only if that pack's manifest has a
 // `combat` block (PPPPack.resolveCombat), so a pet gains combat by adding frames plus a manifest entry.
 // Moves play in their own preview stage under the row; the big top picture always stays the plain pet.
-// The "Combat" section (switcher 1A) has a grid of all 22 pets (data-combat-grid); tapping one swaps the card to it.
+// The "Combat" section (switcher 1A) has a grid of all 25 pets (data-combat-grid); tapping one swaps the card to it.
 (function () {
   "use strict";
   var P = window.PPPPack, manifests = {};

@@ -6,7 +6,7 @@
 <!-- Relative URLs resolve against the page folder even without a trailing slash (/matthew/osrs/pixel-pet-pals).
      A static <base> is honoured by the browser's preload scanner, unlike a script-written one. If you host elsewhere, change this one line. -->
 <base href="/matthew/osrs/pixel-pet-pals/">
-<link rel="stylesheet" href="site.css?v=combat7">
+<link rel="stylesheet" href="site.css?v=newpets1">
 <link rel="icon" href="packs/olmlet/frames/idle_00.png">
 </head><body>
 <header class="wrap hero">
@@ -62,7 +62,7 @@
 
   <section>
     <h2>New pets</h2>
-    <p class="note">Fifteen more pets, each with the full set of animations and activities. Youngllef comes in Corrupted and Crystal, and Lil' Zik has a Lil' Sot form.</p>
+    <p class="note">Eighteen more pets, each with the full set of animations. Most also have activities. Youngllef comes in Corrupted and Crystal, and Lil' Zik has a Lil' Sot form.</p>
     <div class="colours">
       <figure class="card"><img src="packs/heron/previews/happy.gif" alt="Heron happy animation"><figcaption>Heron</figcaption></figure>
       <figure class="card"><img src="packs/rocky/previews/happy.gif" alt="Rocky happy animation"><figcaption>Rocky</figcaption></figure>
@@ -80,6 +80,9 @@
       <figure class="card"><img src="packs/penance-queen/previews/happy.gif" alt="Pet penance queen happy animation"><figcaption>Penance queen</figcaption></figure>
       <figure class="card"><img src="packs/soup/previews/walk.gif" alt="Soup walk animation"><figcaption>Soup</figcaption></figure>
       <figure class="card"><img src="packs/lil-zik/variants/sot/previews/happy.gif" alt="Lil' Sot happy animation"><figcaption>Lil' Sot</figcaption></figure>
+      <figure class="card"><img src="packs/vorki/previews/happy.gif" alt="Vorki happy animation"><figcaption>Vorki</figcaption></figure>
+      <figure class="card"><img src="packs/snakeling/previews/happy.gif" alt="Pet snakeling happy animation"><figcaption>Snakeling</figcaption></figure>
+      <figure class="card"><img src="packs/kraken/previews/walk.gif" alt="Pet kraken walk animation"><figcaption>Kraken</figcaption></figure>
     </div>
   </section>
 
@@ -121,6 +124,9 @@
         <button type="button" class="pet-tile" data-combat-pet="chaos-elemental" aria-pressed="false"><img src="packs/chaos-elemental/combat/tile.png" width="64" height="64" alt=""><span>Chaos elemental</span></button>
         <button type="button" class="pet-tile" data-combat-pet="penance-queen" aria-pressed="false"><img src="packs/penance-queen/combat/tile.png" width="64" height="64" alt=""><span>Penance queen</span></button>
         <button type="button" class="pet-tile" data-combat-pet="soup" aria-pressed="false"><img src="packs/soup/combat/tile.png" width="64" height="64" alt=""><span>Soup</span></button>
+        <button type="button" class="pet-tile" data-combat-pet="vorki" aria-pressed="false"><img src="packs/vorki/combat/tile.png" width="64" height="64" alt=""><span>Vorki</span></button>
+        <button type="button" class="pet-tile" data-combat-pet="snakeling" aria-pressed="false"><img src="packs/snakeling/combat/tile.png" width="64" height="64" alt=""><span>Snakeling</span></button>
+        <button type="button" class="pet-tile" data-combat-pet="kraken" aria-pressed="false"><img src="packs/kraken/combat/tile.png" width="64" height="64" alt=""><span>Kraken</span></button>
       </div>
       <article class="card pet" data-pack="baron" data-combat-try>
         <img class="hero-gif" src="packs/baron/previews/idle.gif" alt="Baron idle animation" width="128" height="128">
@@ -151,6 +157,7 @@
   <section>
     <h2>Changelog</h2>
     <ol class="log card">
+      <li><b>v8</b> <span>Nov 29, 2026</span>Three new pets: Vorki, Pet snakeling, and Pet kraken, each with idle, walk, sleep, happy, party, and combat. The Kraken's walk is a sway in place, and its pool does not move.</li>
       <li><b>v7</b> <span>Nov 24, 2026</span>Combat for every pet and colour: tap mage (Ancient Staff and Ice Barrage), ranged (Rune Crossbow and bolt) or melee spec (Dragon Dagger (p++)) to watch it fight.</li>
       <li><b>v6</b> <span>Oct 13, 2026</span>Six new pets: Baron, Callisto cub, Pet chaos elemental, Pet penance queen, Soup and Lil' Sot (a new form of Lil' Zik, with its own animations). Every new pet chops, mines, fishes, fights and banks.</li>
       <li><b>v4</b> <span>Oct 12, 2026</span>Nine new pets: Heron, Rocky, Phoenix, Lil' Zik, Beef, Youngllef (Corrupted and Crystal), Abyssal orphan, Butch and Lil'viathan. Olmlet now has room to hop.</li>
@@ -172,6 +179,6 @@
     f.style.transform = "scale(" + s + ")"; b.style.height = Math.ceil(h * s) + "px"; }); }
   addEventListener("resize", fitWidgets); fitWidgets();
 </script>
-<script src="shared/pack.js?v=combat7"></script>
-<script src="combat.js?v=combat7"></script>
+<script src="shared/pack.js?v=newpets1"></script>
+<script src="combat.js?v=newpets1"></script>
 </body></html>
